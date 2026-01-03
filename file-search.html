@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Search Tool - Upload & Search</title>
+    <link rel="stylesheet" href="file-search.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-file-search"></i> File Search Tool</h1>
+                <p>Upload a file and search within its contents</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2>Upload File</h2>
+                    <p class="upload-description">Select a text file (.txt, .md, .csv, .json, .js, .html, .css, etc.) to search within</p>
+                    
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.js,.html,.css,.py,.java,.cpp,.c,.xml,.log" />
+                        <label for="fileInput" class="file-label">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Choose File</span>
+                        </label>
+                    </div>
+                    
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <div class="file-details">
+                            <i class="fas fa-file"></i>
+                            <div>
+                                <p class="file-name" id="fileName"></p>
+                                <p class="file-size" id="fileSize"></p>
+                            </div>
+                            <button class="clear-btn" onclick="clearFile()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section" id="searchSection" style="display: none;">
+                <div class="search-card">
+                    <h2><i class="fas fa-search"></i> Search in File</h2>
+                    
+                    <div class="search-box">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="Enter search term..." 
+                                autocomplete="off"
+                            />
+                            <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="search-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="caseSensitive">
+                                <span>Case Sensitive</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="wholeWord">
+                                <span>Whole Word</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="regexMode">
+                                <span>Regex Mode</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="search-stats" id="searchStats" style="display: none;">
+                        <span id="matchCount">0 matches found</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2><i class="fas fa-list"></i> Search Results</h2>
+                        <button class="expand-all-btn" id="expandAllBtn">
+                            <i class="fas fa-expand"></i> Expand All
+                        </button>
+                    </div>
+                    <div id="resultsContainer" class="results-container">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Content Preview (Optional) -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <h2><i class="fas fa-eye"></i> File Preview</h2>
+                        <button class="toggle-preview-btn" id="togglePreviewBtn">
+                            <i class="fas fa-chevron-up"></i>
+                        </button>
+                    </div>
+                    <div class="preview-content" id="previewContent">
+                        <!-- File content will be displayed here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 File Search Tool. Upload and search within your files easily.</p>
+        </footer>
+    </div>
+
+    <script src="file-search.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,27 @@
+This is a sample text file for testing the file search functionality.
+
+You can search for any word or phrase in this file.
+
+For example, you can search for:
+- "search" to find all occurrences
+- "file" to find file-related words
+- "test" to find testing-related content
+
+The search tool supports:
+1. Case-sensitive search
+2. Whole word matching
+3. Regular expression patterns
+
+Try searching for different terms to see how it works!
+
+This is line 10 of the sample file.
+This is line 11 with the word "search" again.
+This is line 12 with "file" mentioned.
+This is line 13 with "test" word.
+
+You can upload any text file and search within it.
+The tool will highlight all matches and show line numbers.
+
+Happy searching!
+
+
